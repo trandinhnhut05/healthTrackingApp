@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axiosClient from '../../../shared/api/axiosClient';
 
@@ -9,18 +9,18 @@ export default function Login() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleLogin = async (e) => {
+  const handleLogin = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setLoading(true);
     try {
-      const response = await axiosClient.post('/auth/login', { email, password });
-      if (response.success && response.data) {
+      const response: any = await axiosClient.post('/auth/login', { email, password });
+      if (response && response.success && response.data) {
         localStorage.setItem('token', response.data.token);
         localStorage.setItem('user', JSON.stringify({ email: response.data.email, fullName: response.data.fullName }));
         navigate('/');
       }
-    } catch (err) {
+    } catch (err: any) {
       setError(err.message || 'Đăng nhập thất bại. Vui lòng kiểm tra lại thông tin.');
     } finally {
       setLoading(false);
@@ -34,7 +34,7 @@ export default function Login() {
           <div className="w-12 h-12 bg-indigo-600 rounded-full flex items-center justify-center pulse-primary mb-3 shadow-[0_0_15px_rgba(99,102,241,0.5)]">
             <span className="w-4 h-4 bg-white rounded-full"></span>
           </div>
-          <h2 className="text-3xl font-extrabold text-white">HealthTracker</h2>
+          <h2 className="text-3xl font-extrabold text-white font-sans">HealthTracker</h2>
           <p className="text-sm text-gray-400 mt-2">Đăng nhập tài khoản của bạn</p>
         </div>
 

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import axiosClient from '../../../shared/api/axiosClient';
 
@@ -16,12 +16,12 @@ export default function Register() {
   const [loading, setLoading] = useState(false);
   const navigate = useNavigate();
 
-  const handleChange = (e) => {
+  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLSelectElement>) => {
     const { name, value } = e.target;
     setFormData(prev => ({ ...prev, [name]: value }));
   };
 
-  const handleRegister = async (e) => {
+  const handleRegister = async (e: React.FormEvent) => {
     e.preventDefault();
     setError('');
     setLoading(true);
@@ -34,13 +34,13 @@ export default function Register() {
         dateOfBirth: formData.dateOfBirth || null
       };
 
-      const response = await axiosClient.post('/auth/register', payload);
-      if (response.success && response.data) {
+      const response: any = await axiosClient.post('/auth/register', payload);
+      if (response && response.success && response.data) {
         localStorage.setItem('token', response.data.token);
         localStorage.setItem('user', JSON.stringify({ email: response.data.email, fullName: response.data.fullName }));
         navigate('/');
       }
-    } catch (err) {
+    } catch (err: any) {
       setError(err.message || 'Đăng ký tài khoản thất bại. Vui lòng thử lại.');
     } finally {
       setLoading(false);

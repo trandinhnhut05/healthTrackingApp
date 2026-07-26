@@ -11,7 +11,7 @@ services:
       MYSQL_USER: health_user
       MYSQL_PASSWORD: health_password
     ports:
-      - "3306:3306"
+      - "13306:3306"
     volumes:
       - mysql_data:/var/lib/mysql
 

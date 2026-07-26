@@ -1,10 +1,23 @@
-import { useState } from 'react';
+import React, { useState } from 'react';
 import { ResponsiveContainer, AreaChart, Area, XAxis, YAxis, Tooltip, CartesianGrid } from 'recharts';
 import { Heart, Droplet, Activity, Scale, Plus } from 'lucide-react';
 
+interface ChartDataItem {
+  name: string;
+  weight: number;
+  heartRate: number;
+  water: number;
+}
+
+interface LogItem {
+  id: number;
+  category: string;
+  details: string;
+  time: string;
+}
+
 export default function Dashboard() {
-  // Mock data for Recharts indicators
-  const chartData = [
+  const chartData: ChartDataItem[] = [
     { name: 'Thứ 2', weight: 62.5, heartRate: 72, water: 1200 },
     { name: 'Thứ 3', weight: 62.4, heartRate: 74, water: 1500 },
     { name: 'Thứ 4', weight: 62.1, heartRate: 70, water: 1800 },
@@ -24,7 +37,7 @@ export default function Dashboard() {
     calories: 320
   });
 
-  const [logs, setLogs] = useState([
+  const [logs, setLogs] = useState<LogItem[]>([
     { id: 1, category: 'Chỉ số', details: 'Cân nặng: 61.9kg, Huyết áp: 120/80, Nhịp tim: 69bpm', time: '08:00 sáng' },
     { id: 2, category: 'Nước uống', details: 'Uống 500ml nước lọc', time: '10:30 sáng' },
     { id: 3, category: 'Hoạt động', details: 'Gym: 45 phút, Tiêu hao 320 calo', time: '05:30 chiều' },
@@ -34,7 +47,7 @@ export default function Dashboard() {
   const [activityForm, setActivityForm] = useState({ type: 'Chạy bộ', duration: '', calories: '' });
   const [waterForm, setWaterForm] = useState({ amount: '' });
 
-  const handleMetricSubmit = (e) => {
+  const handleMetricSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setMetrics(prev => ({
       ...prev,
@@ -56,7 +69,7 @@ export default function Dashboard() {
     setMetricForm({ weight: '', systolic: '', diastolic: '', heartRate: '' });
   };
 
-  const handleActivitySubmit = (e) => {
+  const handleActivitySubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setMetrics(prev => ({
       ...prev,
@@ -76,7 +89,7 @@ export default function Dashboard() {
     setActivityForm({ type: 'Chạy bộ', duration: '', calories: '' });
   };
 
-  const handleWaterSubmit = (e) => {
+  const handleWaterSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     const amountVal = Number(waterForm.amount);
     setMetrics(prev => ({ ...prev, water: prev.water + amountVal }));
@@ -92,7 +105,7 @@ export default function Dashboard() {
     setWaterForm({ amount: '' });
   };
 
-  const addQuickWater = (ml) => {
+  const addQuickWater = (ml: number) => {
     setMetrics(prev => ({ ...prev, water: prev.water + ml }));
     setLogs(prev => [
       { id: Date.now(), category: 'Nước uống', details: `Uống nhanh ${ml}ml nước`, time: 'Vừa xong' },
@@ -153,7 +166,7 @@ export default function Dashboard() {
       <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
         {/* Recharts chart */}
         <div className="glass-card p-6 lg:col-span-2">
-          <h3 className="text-lg font-bold text-white mb-6">Biểu đồ chỉ số sức khỏe trong tuần</h3>
+          <h3 className="text-lg font-bold text-white mb-6 font-sans">Biểu đồ chỉ số sức khỏe trong tuần</h3>
           <div className="h-72 w-full">
             <ResponsiveContainer width="100%" height="100%">
               <AreaChart data={chartData}>
@@ -337,7 +350,7 @@ export default function Dashboard() {
 
       {/* Logs section */}
       <div className="glass-card p-6">
-        <h3 className="text-lg font-bold text-white mb-6">Hoạt động trong ngày</h3>
+        <h3 className="text-lg font-bold text-white mb-6 font-sans">Hoạt động trong ngày</h3>
         <div className="space-y-4">
           {logs.map(log => (
             <div key={log.id} className="flex justify-between items-center p-4 bg-white/5 border border-white/5 rounded-xl">

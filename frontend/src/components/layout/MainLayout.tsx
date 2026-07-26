@@ -1,9 +1,14 @@
-import { Outlet, useNavigate } from 'react-router-dom';
 import { useState, useEffect } from 'react';
+import { Outlet, useNavigate } from 'react-router-dom';
 import axiosClient from '../../shared/api/axiosClient';
 
+interface UserInfo {
+  email: string;
+  fullName?: string;
+}
+
 export default function MainLayout() {
-  const [user, setUser] = useState(null);
+  const [user, setUser] = useState<UserInfo | null>(null);
   const [apiConnected, setApiConnected] = useState(false);
   const navigate = useNavigate();
 
@@ -15,8 +20,8 @@ export default function MainLayout() {
     
     // Check API connection
     axiosClient.get('/health')
-      .then((res) => {
-        if (res.status === 'UP') setApiConnected(true);
+      .then((res: any) => {
+        if (res && res.status === 'UP') setApiConnected(true);
       })
       .catch(() => setApiConnected(false));
   }, []);
